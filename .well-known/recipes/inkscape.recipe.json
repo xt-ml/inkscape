@@ -1,0 +1,43 @@
+{
+  "$schema": "https://xt-ml.github.io/shadow-claw/.well-known/schemas/webvm-recipe.v1.schema.json",
+  "schemaVersion": "1.0",
+  "id": "shadow-claw-inkscape",
+  "version": "1.0.0",
+  "name": "Inkscape",
+  "description": "Minimal X11 Inkscape GUI appliance on Alpine Linux",
+  "target": {
+    "os": "linux",
+    "distro": "alpine",
+    "arch": ["aarch64", "x86_64"]
+  },
+  "requires": {
+    "display": "x11",
+    "audio": false,
+    "network": {
+      "provision": "packages",
+      "runtime": "none"
+    },
+    "minMemoryMiB": 2048
+  },
+  "repositories": [
+    "https://dl-cdn.alpinelinux.org/alpine/v3.25/main",
+    "https://dl-cdn.alpinelinux.org/alpine/v3.25/community",
+    "@testing https://dl-cdn.alpinelinux.org/alpine/edge/testing"
+  ],
+  "packages": {
+    "apk": [
+      "inkscape",
+      "font-noto",
+      "adwaita-icon-theme",
+      "python3",
+      "py3-lxml"
+    ]
+  },
+  "workdir": "/home/user",
+  "check": "command -v inkscape >/dev/null 2>&1",
+  "entrypoint": ["inkscape"],
+  "healthcheck": {
+    "type": "x11-window",
+    "timeoutMs": 120000
+  }
+}

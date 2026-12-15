@@ -1,33 +1,106 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "site": {
-    "title": "ShadowClaw Template",
-    "description": "Published with ShadowClaw",
-    "themeColor": "#121212",
-    "lang": "en"
+    "title": "Inkscape",
+    "description": "Inkscape running in a browser-based ShadowClaw WebVM kiosk.",
+    "themeColor": "#14121f",
+    "lang": "en-US"
   },
   "branding": {
-    "titleText": "ShadowClaw Template",
-    "siteUrl": "https://xt-ml.github.io/shadow-claw-template/",
-    "repoUrl": "https://github.com/xt-ml/shadow-claw-template",
-    "repoLabel": "ShadowClaw Template on GitHub",
+    "titleText": "Inkscape",
+    "siteUrl": "https://xt-ml.github.io/inkscape/",
     "faviconPath": "assets/icons/favicon.svg",
     "appleTouchIconPath": "assets/icons/180.png",
     "notFoundPath": "404.html",
-    "logoSlotHtml": "<svg class=\"header-title-logo\" viewBox=\"0 0 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"32\" height=\"32\" rx=\"8\" fill=\"#111827\"/><path d=\"M16 6 L26 12 L16 18 L6 12 Z\" fill=\"#3b82f6\"/><path d=\"M6 12 L16 18 L16 26 L6 20 Z\" fill=\"#1d4ed8\"/><path d=\"M16 18 L26 12 L26 20 L16 26 Z\" fill=\"#1e40af\"/></svg>"
+    "logoSlotHtml": "<svg class=\"header-title-logo\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -960 960 960\" fill=\"#e3e3e3\"><path d=\"M160-120v-170l527-526q12-12 27-18t30-6q16 0 30.5 6t25.5 18l56 56q12 11 18 25.5t6 30.5q0 15-6 30t-18 27L330-120H160Zm80-80h56l393-392-28-29-29-28-392 393v56Zm560-503-57-57 57 57Zm-139 82-29-28 57 57-28-29ZM560-120q74 0 137-37t63-103q0-36-19-62t-51-45l-59 59q23 10 36 22t13 26q0 23-36.5 41.5T560-200q-17 0-28.5 11.5T520-160q0 17 11.5 28.5T560-120ZM183-426l60-60q-20-8-31.5-16.5T200-520q0-12 18-24t76-37q88-38 117-69t29-70q0-55-44-87.5T280-840q-45 0-80.5 16T145-785q-11 13-9 29t15 26q13 11 29 9t27-13q14-14 31-20t42-6q41 0 60.5 12t19.5 28q0 14-17.5 25.5T262-654q-80 35-111 63.5T120-520q0 32 17 54.5t46 39.5Z\"/></svg>"
   },
   "pwa": {
-    "manifestPath": "manifest.json"
+    "id": "/inkscape/",
+    "scope": "/inkscape/",
+    "name": "Inkscape",
+    "shortName": "Inkscape",
+    "startUrl": "/inkscape/",
+    "manifestPath": "manifest.json",
+    "backgroundColor": "#14121f",
+    "themeColor": "#14121f",
+    "screenshots": []
   },
+  "theme": {
+    "stylesheet": "pages/main/theme.css"
+  },
+  "sitemapPath": "sitemap.xml",
   "assets": ["assets"],
-  "sidebar": {
-    "pagesHidden": false,
-    "chatHidden": false,
-    "tasksHidden": false,
-    "filesHidden": false,
-    "defaultPage": "pages"
-  },
   "settings": {
-    "defaultToolsProfile": "__builtin_default"
+    "assistantName": "Inkscape",
+    "defaultToolsProfile": "none"
+  },
+  "enabledTools": [
+    "vm_status",
+    "x11_list_windows",
+    "x11_wait_for_window",
+    "x11_screenshot",
+    "x11_interact",
+    "terminal_read",
+    "terminal_send"
+  ],
+  "pages": {
+    "sortOrder": "asc",
+    "defaultPinnedPage": "/pages/main/index.html"
+  },
+  "webvm": {
+    "enabled": true,
+    "mode": "kiosk",
+    "policy": "enforce",
+    "runtime": {
+      "engine": "unkernel",
+      "bootMode": "eager",
+      "memoryMiB": "auto",
+      "offlineCache": "auto"
+    },
+    "storage": {
+      "dataDiskMode": "persistent",
+      "diskNamespace": "inkscape",
+      "workspaceSync": "off"
+    },
+    "network": {
+      "provision": {
+        "internetAccess": true,
+        "netMode": "packages"
+      },
+      "runtime": {
+        "internetAccess": false,
+        "netMode": "off"
+      }
+    },
+    "display": {
+      "x11": true,
+      "x11Transport": "tcp",
+      "x11Backdrop": false,
+      "keyboard": {
+        "virtualKeyboard": "auto",
+        "showToggleButton": "auto",
+        "showToolbar": "auto"
+      }
+    },
+    "audio": {
+      "enabled": true
+    },
+    "kiosk": {
+      "surface": "x11",
+      "chrome": "frameless",
+      "titlebar": {
+        "mode": "hidden",
+        "autoHide": true,
+        "autoHideDelayMs": 3000,
+        "revealOn": "click",
+        "buttons": ["keyboard", "audio", "maximize", "fullscreen", "exit"]
+      },
+      "readyWhen": "x11-window",
+      "loadingTitle": "Starting Inkscape",
+      "loadingSubtitle": "Preparing Inkscape in your browser. The first start may take several minutes.",
+      "allowExit": true,
+      "exposeWebMcp": true
+    },
+    "recipes": ["./.well-known/recipes/inkscape.recipe.json"]
   }
 }
