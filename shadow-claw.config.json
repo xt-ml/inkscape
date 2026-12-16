@@ -100,7 +100,7 @@
       },
       "readyWhen": "x11-window",
       "loadingTitle": "Starting Inkscape",
-      "loadingSubtitle": "Preparing Inkscape in your browser. The first start may take several minutes.",
+      "loadingSubtitle": "Preparing Inkscape. The first start may take several minutes.",
       "allowExit": true,
       "exposeWebMcp": true
     },
