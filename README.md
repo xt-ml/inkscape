@@ -1,4 +1,4 @@
-# Inkscape WebVM kiosk
+# [Inkscape WebVM kiosk](https://xt-ml.github.io/inkscape/)
 
 [![ShadowClaw](https://img.shields.io/badge/Github-xt--ml%2Fshadow--claw-red.svg)](https://github.com/xt-ml/shadow-claw)
 [![inkscape](https://img.shields.io/badge/Github-xt--ml%2Finkscape-purple.svg)](https://github.com/xt-ml/inkscape)
